@@ -3,13 +3,30 @@ name: Containerfile
 on:
   push:
     branches:
-      - '*'
+      - main
+      - '*.x'
+    paths-ignore: &ignored-paths
+      - '**.md'
+      - '**.adoc'
+      - 'LICENSE'
+      - 'dco.txt'
+      - 'charts/**'
+      - '.github/dependabot.yml'
+      - '.github/workflows/conventional-commits.yml'
+      - '.github/workflows/maven.yml'
   pull_request:
     branches:
       - '*'
+    paths-ignore: *ignored-paths
   merge_group:
     types:
       - checks_requested
+  # Pushes only build main and *.x; to test any other branch (e.g. in a fork), use "Run workflow" in the Actions tab.
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
