@@ -185,7 +185,7 @@ cp ~/git/clusterbench/clusterbench-ee11-web/target/clusterbench-ee11-web-tomcat.
 ----
 
 Note that CDI, EJB, JSF, granular, and debug servlets are unsupported on Tomcat and not bundled in the `war`, with the exception of `SlowRespondingServlet`.
-That makes the session servlet the only one available for performance benchmarking.
+That leaves `HttpSessionServlet` and, in the Jakarta EE 11 variant only, `AccessorServlet` available for performance benchmarking.
 
 === Deploying to OpenShift
 
