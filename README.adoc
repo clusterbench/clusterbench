@@ -11,6 +11,7 @@ at the same time it can be easily checked the correctness of replicated sessions
 |===
 |ClusterBench Version |WildFly Version |Tomcat Version |EE Version(s) |Base JDK
 
+|20 |43 ^<<note-ee10-on-ee11,(1)>>^ |10.1 & 11.0 |Jakarta EE 10 & 11 |17
 |19 |42 ^<<note-ee10-on-ee11,(1)>>^ |10.1 & 11.0 |Jakarta EE 10 & 11 |17
 |18 (LTS) |41 (ee-10) & 41 |10.1 & 11.0 |Jakarta EE 10 & 11 |17
 |17 |40 (ee-10) & 40 |10.1 & 11.0 |Jakarta EE 10 & 11 |17
@@ -30,7 +31,7 @@ at the same time it can be easily checked the correctness of replicated sessions
 |3 |26 (and previous) | |Java EE 5, EE 6, EE 7, EE 8 |8
 |===
 
-[[note-ee10-on-ee11]](1) WildFly 42 no longer ships an EE 10 distribution, so the Jakarta EE 10 variant (`clusterbench-ee10.ear`) is tested on the standard Jakarta EE 11 WildFly 42 runtime.
+[[note-ee10-on-ee11]](1) Since version 42, WildFly no longer ships an EE 10 distribution, so the Jakarta EE 10 variant (`clusterbench-ee10.ear`) is tested on the standard Jakarta EE 11 WildFly runtime.
 It is still compiled against the Jakarta EE 10 APIs (WildFly EE 10 BOM 41.0.1.Final), so it can also run on earlier EE 10 runtimes.
 
 == Building
@@ -47,7 +48,7 @@ Clone the Git repository first and switch to its directory:
 git clone https://github.com/clusterbench/clusterbench.git
 ----
 
-Build the default `main` branch to build the latest Jakarta EE 10 version:
+Build the default `main` branch to build the latest version, which includes both the Jakarta EE 10 and Jakarta EE 11 variants:
 
 [source,shell]
 ----
@@ -58,6 +59,7 @@ Output files:
 
 ----
 ./clusterbench-ee10-ear/target/clusterbench-ee10.ear
+./clusterbench-ee11-ear/target/clusterbench-ee11.ear
 ----
 
 === Building Container Images
@@ -139,7 +141,7 @@ and start the standalone server in the HA mode:
 
 [source,shell]
 ----
-cd ~/wildfly-34.0.0.Final
+cd ~/wildfly-42.0.1.Final
 cp ~/clusterbench/clusterbench-ee10-ear/target/clusterbench-ee10.ear standalone/deployments/
 ./bin/standalone.sh -c standalone-ha.xml
 ----
@@ -148,7 +150,7 @@ You can also use the CLI to do so by starting the server, connecting with CLI an
 
 [source,shell]
 ----
-cd ~/wildfly-34.0.0.Final
+cd ~/wildfly-42.0.1.Final
 ./bin/standalone.sh -c standalone-ha.xml
 ----
 
@@ -163,14 +165,23 @@ Then connect with the CLI:
 If you prefer GUI, you can start the server and navigate to http://localhost:9990/
 and follow the instructions.
 
-=== Tomcat 10.1
+=== Tomcat
 
 To deploy the Tomcat variant of ClusterBench, copy the following `war` file into Tomcat installation `webapps/` directory
 renaming it accordingly to the desired context, typically to `clusterbench.war` to correspond with the context path on WildFly.
 
+For Tomcat 10.1, use the Jakarta EE 10 variant:
+
 [source,shell]
 ----
 cp ~/git/clusterbench/clusterbench-ee10-web/target/clusterbench-ee10-web-tomcat.war webapps/clusterbench.war
+----
+
+For Tomcat 11.0, use the Jakarta EE 11 variant:
+
+[source,shell]
+----
+cp ~/git/clusterbench/clusterbench-ee11-web/target/clusterbench-ee11-web-tomcat.war webapps/clusterbench.war
 ----
 
 Note that CDI, EJB, JSF, granular, and debug servlets are unsupported on Tomcat and not bundled in the `war`, with the exception of `SlowRespondingServlet`.
